@@ -196,7 +196,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const D = JSON.parse($('#data').textContent);
 const byId = Object.fromEntries(D.items.map(i => [i.qid, i]));
 const KEYS = ['q1', 'q2', 'q3'];
-const ENDPOINT = "";                 // Apps Script web app that writes the answer sheet
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzGNlQnunSQ964YxTdZFAxGzfL2A5IEi96jQTbGlMUQ7QlHrBlCT6kff08YhpNcxxILtg/exec";                 // Apps Script web app that writes the answer sheet
 const STORE = 'emo-study:' + D.version;         // progress kept in this browser; a new trial set starts clean
 const CHECK = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const T = {
