@@ -105,8 +105,6 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margi
 .nav{display:flex;margin-top:4px}
 .nav .primary{width:100%}
 .done-sec{padding-block:clamp(24px,5vw,56px) 72px;max-width:760px}
-.pid{display:inline-flex;align-items:baseline;gap:10px;margin:8px 0 14px;padding:14px 20px;border-radius:12px;background:var(--okbg);border:1.5px solid var(--ok)}
-.pid b{font-size:30px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 .linkbtn{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;font-size:14px;min-height:0}
 #lb{position:fixed;inset:0;background:rgba(10,10,12,.92);display:grid;place-items:center;align-content:center;padding:24px;z-index:10;cursor:zoom-out}
@@ -173,9 +171,6 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margi
   <div class="state" id="d-ok" hidden>
     <h1 data-t="doneH"></h1>
     <p class="lede" data-t="doneP"></p>
-    <p class="pid"><span data-t="pidL"></span><b id="pid"></b></p>
-    <p data-t="pidH"></p>
-    <p class="small"><span data-t="timeL"></span> <span id="mins"></span></p>
     <p class="small"><button class="linkbtn" id="new" type="button" data-t="again"></button></p>
   </div>
   <div class="state" id="d-fail" hidden>
@@ -219,14 +214,13 @@ const T = {
     n6:'Your progress is saved in this browser. If you close the page, reopen the same link on the same device to continue.',
     n5:'Participation is voluntary. You may withdraw at any time, and incomplete responses will be discarded.',
     nameL:'Name',
-    nameH:'Your name is used only to record your participation and is not included in the analysis. Your responses are stored under a participant ID assigned when you finish, and all results are analysed and reported anonymously in aggregate.',
+    nameH:'Your name is used only to record your participation and is not included in the analysis. Your responses are stored under a participant ID rather than your name, and all results are analysed and reported anonymously in aggregate.',
     consent:'I have read the information above and consent to participate in this study.', start:'Start',
     set:(i, n) => `Trial <b>${i}</b> of ${n}`, target:'Target emotion', source:'Source image', tip:'Click an image to enlarge it.',
     answered:'Answered', next:'Next trial →', finish:'Finish', enlarge:'Enlarge', close:'Click anywhere or press Esc to close',
     sendH:'Submitting your responses…', sendP:'Please keep this page open; this takes a few seconds.',
-    doneH:'Thank you for your participation', doneP:'Your responses have been submitted.',
-    pidL:'Your participant ID', pidH:'Please note this ID. If you later wish to ask about or withdraw your responses, quote this ID. You may now close this page.',
-    timeL:'Completion time:', time:(m, s) => `${m} min ${s} s`, again:'Someone else using this device? Start a new questionnaire',
+    doneH:'Thank you for your participation', doneP:'Your responses have been submitted. You may now close this page.',
+    again:'Someone else using this device? Start a new questionnaire',
     failH:'Your responses could not be submitted', failP:'Your answers are still saved in this browser. Please check your internet connection and try again.',
     retry:'Try again', dl:'Download answers', failN:'If it still fails, download the answer file and send it to the researcher.',
     q:[{t:'Emotion Accuracy', x:'Compared to the source image, which edited image more accurately conveys the intended emotional transformation?'},
@@ -256,18 +250,17 @@ const T = {
     n6:'作答進度會自動儲存在此瀏覽器；若中途關閉頁面，以同一台裝置重新開啟同一個連結即可接續作答。',
     n5:'本研究採自願參與，您可隨時退出，未完成的作答將不予採用。',
     nameL:'姓名',
-    nameH:'姓名僅用於記錄您已參與，不會納入後續分析。您的作答會以完成時產生的受試者編號儲存，所有結果皆以匿名、整體統計的方式分析與呈現。',
+    nameH:'姓名僅用於記錄您已參與，不會納入後續分析。您的作答會以受試者編號（而非姓名）儲存，所有結果皆以匿名、整體統計的方式分析與呈現。',
     consent:'我已閱讀上述說明，並同意參與本研究。', start:'開始',
     set:(i, n) => `第 <b>${i}</b> / ${n} 組`, target:'目標情緒', source:'原始影像', tip:'點選影像可放大檢視。',
     answered:'已作答', next:'下一組 →', finish:'完成', enlarge:'放大', close:'點擊任意處或按 Esc 關閉',
     sendH:'正在送出作答…', sendP:'請勿關閉此頁面，約需數秒。',
-    doneH:'感謝您的參與', doneP:'您的作答已成功送出。',
-    pidL:'您的受試者編號', pidH:'請記下此編號；日後若想查詢或撤回作答，請提供此編號。您現在可以關閉此頁面。',
-    timeL:'作答時間：', time:(m, s) => `${m} 分 ${s} 秒`, again:'其他人要用這台裝置作答？開始一份新的問卷',
+    doneH:'感謝您的參與', doneP:'您的作答已成功送出，您現在可以關閉此頁面。',
+    again:'其他人要用這台裝置作答？開始一份新的問卷',
     failH:'作答未能送出', failP:'您的作答仍保存在此瀏覽器中。請確認網路連線後再試一次。',
     retry:'再試一次', dl:'下載作答檔', failN:'若仍無法送出，請下載作答檔並寄給研究人員。',
     q:[{t:'情緒準確度', x:'與原始影像相比，哪一張編輯結果更準確地傳達預期的情緒轉變？'},
-       {t:'語意合理性', x:'哪一張編輯結果的轉變更自然、語意更合理，且符合目標情緒？'},
+       {t:'畫面合理性', x:'哪一張編輯結果的轉變更自然、畫面內容更合理，且符合目標情緒？'},
        {t:'結構與情緒平衡', x:'哪一張編輯結果更能兼顧情緒轉變與原始影像結構的保留？'}],
     emo:{amusement:['愉悅 Amusement','有趣、好笑、歡樂'], awe:['敬畏 Awe','驚嘆、崇敬、震撼'],
       contentment:['滿足 Contentment','安適、平靜、知足'], excitement:['興奮 Excitement','激動、振奮、刺激'],
@@ -340,10 +333,7 @@ function payload() {
       return {position: pos + 1, qid: q, left: S.side[q], q1: a.q1 || '', q2: a.q2 || '', q3: a.q3 || '', ms: S.spent[q] || 0, lang: S.langAt[q] || S.lang}; })};
 }
 function renderDone() {
-  const L = T[S.lang], s = Math.round(((S.finished || Date.now()) - S.started) / 1000);
   for (const k of ['sending', 'ok', 'fail']) $('#d-' + k).hidden = S.send !== k;
-  $('#pid').textContent = S.pid || '';
-  $('#mins').textContent = L.time(Math.floor(s / 60), s % 60);
 }
 // Example: a scripted cursor answers the three criteria and presses Next, then loops
 let demoTok = 0;
