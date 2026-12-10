@@ -157,7 +157,7 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margi
 
   <div class="sec">
     <h2 data-t="noteH"></h2>
-    <ul class="notes"><li data-t="n1"></li><li data-t="n2"></li><li data-t="n3"></li><li data-t="n4"></li><li data-t="n6"></li><li data-t="n5"></li></ul>
+    <ul class="notes"><li data-t="n1"></li><li data-t="n2"></li><li data-t="n3"></li><li data-t="n4"></li><li data-t="n6"></li><li data-t="n5"></li><li data-t="n7"></li></ul>
     <div class="field"><label for="name" data-t="nameL"></label><input id="name" type="text" autocomplete="name" maxlength="60"><p class="small" data-t="nameH"></p></div>
     <label class="consent"><input type="checkbox" id="consent"> <span data-t="consent"></span></label>
     <button class="primary" id="start" type="button" disabled data-t="start"></button>
@@ -213,6 +213,7 @@ const T = {
     n4:'Please use a computer (desktop or laptop); a phone screen is too small to compare the images.',
     n6:'Your progress is saved in this browser. If you close the page, reopen the same link on the same device to continue.',
     n5:'Participation is voluntary. You may withdraw at any time, and incomplete responses will be discarded.',
+    n7:'If you have any questions or feel uncomfortable at any point, please contact the researcher: michael861227.cs11@nycu.edu.tw',
     nameL:'Name',
     nameH:'Your name is used only to record your participation and is not included in the analysis. Your responses are stored under a participant ID rather than your name, and all results are analysed and reported anonymously in aggregate.',
     consent:'I have read the information above and consent to participate in this study.', start:'Start',
@@ -222,7 +223,7 @@ const T = {
     doneH:'Thank you for your participation', doneP:'Your responses have been submitted. You may now close this page.',
     again:'Someone else using this device? Start a new questionnaire',
     failH:'Your responses could not be submitted', failP:'Your answers are still saved in this browser. Please check your internet connection and try again.',
-    retry:'Try again', dl:'Download answers', failN:'If it still fails, download the answer file and send it to the researcher.',
+    retry:'Try again', dl:'Download answers', failN:'If it still fails, download the answer file and email it to the researcher: michael861227.cs11@nycu.edu.tw',
     q:[{t:'Emotion Accuracy', x:'Compared to the source image, which edited image more accurately conveys the intended emotional transformation?'},
        {t:'Semantic Plausibility', x:'Which edited image presents a more natural and semantically reasonable transformation in line with the target emotion?'},
        {t:'Structural-Affective Balance', x:'Which edited result better balances emotional transformation with preservation of the original structure?'}],
@@ -249,6 +250,7 @@ const T = {
     n4:'請使用電腦（桌機或筆電）作答；手機螢幕太小，不易比較影像細節。',
     n6:'作答進度會自動儲存在此瀏覽器；若中途關閉頁面，以同一台裝置重新開啟同一個連結即可接續作答。',
     n5:'本研究採自願參與，您可隨時退出，未完成的作答將不予採用。',
+    n7:'如有任何疑問，或作答過程中感到不適，請聯繫研究人員：michael861227.cs11@nycu.edu.tw',
     nameL:'姓名',
     nameH:'姓名僅用於記錄您已參與，不會納入後續分析。您的作答會以受試者編號（而非姓名）儲存，所有結果皆以匿名、整體統計的方式分析與呈現。',
     consent:'我已閱讀上述說明，並同意參與本研究。', start:'開始',
@@ -258,7 +260,7 @@ const T = {
     doneH:'感謝您的參與', doneP:'您的作答已成功送出，您現在可以關閉此頁面。',
     again:'其他人要用這台裝置作答？開始一份新的問卷',
     failH:'作答未能送出', failP:'您的作答仍保存在此瀏覽器中。請確認網路連線後再試一次。',
-    retry:'再試一次', dl:'下載作答檔', failN:'若仍無法送出，請下載作答檔並寄給研究人員。',
+    retry:'再試一次', dl:'下載作答檔', failN:'若仍無法送出，請下載作答檔，並寄至研究人員信箱：michael861227.cs11@nycu.edu.tw',
     q:[{t:'情緒準確度', x:'與原始影像相比，哪一張編輯結果更準確地傳達預期的情緒轉變？'},
        {t:'畫面合理性', x:'哪一張編輯結果的轉變更自然、畫面內容更合理，且符合目標情緒？'},
        {t:'結構與情緒平衡', x:'哪一張編輯結果更能兼顧情緒轉變與原始影像結構的保留？'}],
