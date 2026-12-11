@@ -46,6 +46,7 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margi
 .qx p{margin:0;font-size:15px}
 .demo{position:relative;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.4vw,26px);overflow:hidden}
 .demo-stage{pointer-events:none;user-select:none}
+.sec>.demo+p{margin:12px 0 0;color:var(--ink)}
 .cursor{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transition:transform .8s cubic-bezier(.4,0,.2,1)}
 .cursor[hidden]{display:none}
 .cursor.instant{transition:none}
@@ -64,6 +65,16 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margi
 .field input{width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
 .field input:focus{border-color:var(--acc)}
 .field .small{margin:8px 0 0}
+.field input.short{max-width:9em}
+fieldset.field{border:0;padding:0;max-width:36em}
+.radios+.small{max-width:30em}
+.field legend{font-weight:600;margin-bottom:6px;padding:0}
+.radios{display:flex;flex-wrap:wrap;gap:10px}
+.radios label{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.radios label:has(input:checked){border-color:var(--acc)}
+.field .radios input{width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--acc)}
+.field input[aria-invalid=true]{border-color:var(--bad)}
+.field input[aria-invalid=true]+.small{color:var(--bad)}
 .consent{display:flex;gap:12px;align-items:flex-start;margin:24px 0 18px;cursor:pointer;max-width:46em}
 .consent input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc);flex:none}
 .small{font-size:14px;color:var(--mute);margin:0 0 18px}
@@ -154,6 +165,7 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margi
   <div class="sec">
     <h2 data-t="exH"></h2>
     <div class="demo" id="demo"><div class="demo-stage" id="demo-stage" aria-hidden="true" inert></div><div class="cursor" id="cursor" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
+    <p data-t="exN"></p>
   </div>
 
   <div class="sec">
@@ -166,6 +178,8 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margi
     <h2 data-t="noteH"></h2>
     <ul class="notes"><li data-t="n1"></li><li data-t="n2"></li><li data-t="n3"></li><li data-t="n4"></li><li data-t="n6"></li><li data-t="n5"></li><li data-t="n7"></li></ul>
     <div class="field"><label for="name" data-t="nameL"></label><input id="name" type="text" autocomplete="name" maxlength="60"><p class="small" data-t="nameH"></p></div>
+    <div class="field"><label for="age" data-t="ageL"></label><input id="age" class="short" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="age-hint"><p class="small" id="age-hint" data-t="ageH"></p></div>
+    <fieldset class="field"><legend data-t="genderL"></legend><div class="radios"><label><input type="radio" name="gender" value="male"> <span data-t="g_male"></span></label><label><input type="radio" name="gender" value="female"> <span data-t="g_female"></span></label><label><input type="radio" name="gender" value="other"> <span data-t="g_other"></span></label><label><input type="radio" name="gender" value="na"> <span data-t="g_na"></span></label></div><p class="small" data-t="demoH"></p></fieldset>
     <label class="consent"><input type="checkbox" id="consent"> <span data-t="consent"></span></label>
     <button class="primary" id="start" type="button" disabled data-t="start"></button>
   </div>
@@ -224,7 +238,7 @@ const T = {
     how2h:'Two edited results', how2:'Result A and Result B are produced by two different methods, and their left–right order is randomized.',
     how3h:'Three evaluation criteria', how3:'Select Result A or Result B for each criterion. You can proceed to the next trial once all three have been answered.',
     qH:'Evaluation Criteria', qP:'Each criterion addresses a different aspect of the edit, so your choices may differ across criteria within the same trial.',
-    exH:'Example',
+    exH:'Example', exN:'The choices in the example only show how to answer and are not the correct answers. There are no correct or incorrect answers; please respond according to your own perception.',
     emoH:'Emotion Categories', emoP:'Each target emotion is one of the following eight categories.',
     noteH:'Instructions',
     n1:'There are no correct or incorrect answers; please respond according to your own perception.',
@@ -236,6 +250,9 @@ const T = {
     n7:'If you have any questions or feel uncomfortable at any point, please contact the researcher: michael861227.cs11@nycu.edu.tw',
     nameL:'Name',
     nameH:'Your name is used only to record your participation and is not included in the analysis. Your responses are stored under a participant ID rather than your name, and all results are analysed and reported anonymously in aggregate.',
+    ageL:'Age', ageH:'In whole years; you must be 18 or older.',
+    genderL:'Gender', g_male:'Male', g_female:'Female', g_other:'Other', g_na:'Prefer not to say',
+    demoH:'Age and gender are used only to describe the participants as a group (for example, the average age and the number of participants of each gender); no individual’s information is reported.',
     consent:'I have read the information above and consent to participate in this study.', start:'Start',
     set:(i, n) => `Trial <b>${i}</b> of ${n}`, target:'Target emotion', source:'Source image', tip:'Click an image to enlarge it.',
     answered:'Answered', next:'Next trial →', finish:'Finish', enlarge:'Enlarge', close:'Click anywhere or press Esc to close',
@@ -267,7 +284,7 @@ const T = {
     how2h:'兩張編輯結果', how2:'Result A 與 Result B 分別由兩種不同方法產生，左右位置為隨機安排。',
     how3h:'三項評估準則', how3:'請針對每項準則選擇 Result A 或 Result B；三項皆作答後即可進入下一組。',
     qH:'評估準則', qP:'各項準則評估編輯結果的不同面向，同一組比較中各準則可選擇不同結果。',
-    exH:'範例',
+    exH:'範例', exN:'範例中的選擇僅示範操作方式，並非正確答案。本研究沒有標準答案，請依您的主觀感受作答。',
     emoH:'情緒類別', emoP:'目標情緒為下列八種類別之一。',
     noteH:'注意事項',
     n1:'本研究沒有標準答案，請依您的主觀感受作答。',
@@ -279,6 +296,9 @@ const T = {
     n7:'如有任何疑問，或作答過程中感到不適，請聯繫研究人員：michael861227.cs11@nycu.edu.tw',
     nameL:'姓名',
     nameH:'姓名僅用於記錄您已參與，不會納入後續分析。您的作答會以受試者編號（而非姓名）儲存，所有結果皆以匿名、整體統計的方式分析與呈現。',
+    ageL:'年齡', ageH:'請以整數填寫（須年滿 18 歲）。',
+    genderL:'性別', g_male:'男', g_female:'女', g_other:'其他', g_na:'不願透露',
+    demoH:'年齡與性別僅用於以整體統計描述參與者的組成（例如平均年齡、各性別人數），不會呈現任何個人的資料。',
     consent:'我已閱讀上述說明，並同意參與本研究。', start:'開始',
     set:(i, n) => `第 <b>${i}</b> / ${n} 組`, target:'目標情緒', source:'原始影像', tip:'點選影像可放大檢視。',
     answered:'已作答', next:'下一組 →', finish:'完成', enlarge:'放大', close:'點擊任意處或按 Esc 關閉',
@@ -322,12 +342,12 @@ function fresh(lang) {
   const lefts = shuffle(ids.map((_, i) => i < ids.length / 2 ? 'x' : 'y'), r), side = {};   // which file is Result A; half x, half y
   order.forEach((q, i) => side[q] = lefts[i]);
   return {v: D.version, lang: lang || savedLang(), screen: 'intro', seed, order, side, ans: {}, idx: 0, spent: {}, langAt: {},
-    consent: false, name: '', sid: newId(), started: 0, enter: 0, finished: 0, send: '', pid: ''};
+    consent: false, name: '', age: '', gender: '', sid: newId(), started: 0, enter: 0, finished: 0, send: '', pid: ''};
 }
 function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
 function load() {
   try { const d = JSON.parse(localStorage.getItem(STORE));
-    if (d && d.v === D.version && Array.isArray(d.order) && d.order.length === D.items.length && d.order.every(q => byId[q]) && d.side && d.ans && d.sid) return d;
+    if (d && d.v === D.version && Array.isArray(d.order) && d.order.length === D.items.length && d.order.every(q => byId[q]) && d.side && d.ans && d.sid) return Object.assign({age: '', gender: ''}, d);   // saved before age and gender were asked
   } catch (e) {}
   return null;
 }
@@ -344,7 +364,10 @@ function view(it, a, ctx, nav) {
 }
 const exItem = () => ({src: D.example.src, A: D.example.a, B: D.example.b, emotion: D.example.emotion});
 function liveItem(qid) { const it = byId[qid], l = S.side[qid]; return {src: it.src, A: it[l], B: it[l === 'x' ? 'y' : 'x'], emotion: it.emotion}; }
-const canStart = () => S.consent && !!S.name.trim();
+const GENDERS = ['male', 'female', 'other', 'na'];
+const ageOk = () => /^\d{1,3}$/.test(S.age) && +S.age >= 18 && +S.age <= 120;
+const markAge = () => $('#age').setAttribute('aria-invalid', String(!!S.age && !ageOk()));   // colour only: a line appearing on blur would move the checkbox under the cursor
+const canStart = () => S.consent && !!S.name.trim() && ageOk() && GENDERS.includes(S.gender);
 
 function renderStatic() {
   const L = T[S.lang];
@@ -361,7 +384,7 @@ function renderRate() {
   $('#rate').innerHTML = `<div class="bar"><span>${L.set(S.idx + 1, S.order.length)}</span><div class="track"><i style="width:${(S.idx + (ok ? 1 : 0)) / S.order.length * 100}%"></i></div><button class="quit" type="button" data-quit>${L.quit}</button></div>${view(liveItem(qid), a, 'live', nav)}`;
 }
 function payload() {
-  return {sid: S.sid, name: S.name.trim(), lang: S.lang, total_ms: (S.finished || Date.now()) - S.started,
+  return {sid: S.sid, name: S.name.trim(), age: ageOk() ? Number(S.age) : '', gender: S.gender, lang: S.lang, total_ms: (S.finished || Date.now()) - S.started,
     started_at: S.started ? new Date(S.started).toISOString() : '', screen: `${screen.width}x${screen.height}`, ua: navigator.userAgent,
     rows: S.order.map((q, pos) => { const a = S.ans[q] || {};
       return {position: pos + 1, qid: q, left: S.side[q], q1: a.q1 || '', q2: a.q2 || '', q3: a.q3 || '', ms: S.spent[q] || 0, lang: S.langAt[q] || S.lang}; })};
@@ -400,7 +423,8 @@ function playDemo() {
 function render() {
   renderStatic();
   for (const id of ['intro', 'rate', 'done', 'left']) $('#' + id).hidden = S.screen !== id;
-  if (S.screen === 'intro') { playDemo(); $('#name').value = S.name; $('#consent').checked = S.consent; $('#start').disabled = !canStart(); } else demoTok++;
+  if (S.screen === 'intro') { playDemo(); $('#name').value = S.name; $('#age').value = S.age; markAge();
+    document.querySelectorAll('input[name=gender]').forEach(r => { r.checked = r.value === S.gender; }); $('#consent').checked = S.consent; $('#start').disabled = !canStart(); } else demoTok++;
   if (S.screen === 'rate') renderRate();
   if (S.screen === 'done') renderDone();
 }
@@ -471,8 +495,17 @@ document.addEventListener('click', e => {
   if (t.closest('#dl')) { download(); return; }
   if (t.closest('#new') || t.closest('[data-new]')) { S = fresh(S.lang); save(); render(); window.scrollTo(0, 0); }
 });
-document.addEventListener('change', e => { if (e.target.id === 'consent') { S.consent = e.target.checked; $('#start').disabled = !canStart(); save(); } });
-document.addEventListener('input', e => { if (e.target.id === 'name') { S.name = e.target.value.slice(0, 60); $('#start').disabled = !canStart(); save(); } });
+document.addEventListener('change', e => {
+  if (e.target.id === 'consent') { S.consent = e.target.checked; $('#start').disabled = !canStart(); save(); }
+  if (e.target.name === 'gender') { S.gender = e.target.value; $('#start').disabled = !canStart(); save(); }
+  if (e.target.id === 'age') markAge();
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'name') { S.name = e.target.value.slice(0, 60); $('#start').disabled = !canStart(); save(); }
+  if (e.target.id === 'age') {                                    // full-width digits from a Chinese input method count too
+    S.age = e.target.value.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\s/g, '').slice(0, 3);
+    if (ageOk()) markAge(); $('#start').disabled = !canStart(); save(); }
+});
 document.addEventListener('keydown', e => {
   if (!$('#lb').hidden) { if (e.key === 'Escape') closeLb(); return; }
   if (quitOpen) { if (e.key === 'Escape') closeQuit(); return; }
