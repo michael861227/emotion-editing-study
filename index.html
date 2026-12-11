@@ -15,7 +15,7 @@
    COLOUR white paper and near-black ink; green marks an answered question
    TYPE Inter for Latin, Noto Sans TC for Chinese
    LAYOUT photos left, three question cards right and vertically centred; language switch top right; phones stack */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121315);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#5b616a,#a3a9b2);--line:light-dark(#dde0e5,#30333a);--soft:light-dark(#f2f3f5,#1c1e23);--acc:light-dark(#1d2bd8,#9aa5ff);--on:light-dark(#ffffff,#0c1033);--ok:light-dark(#16803a,#4cc46a);--okbg:light-dark(#ebf7ef,#12261a);--okon:light-dark(#ffffff,#08160c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121315);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#5b616a,#a3a9b2);--line:light-dark(#dde0e5,#30333a);--soft:light-dark(#f2f3f5,#1c1e23);--acc:light-dark(#1d2bd8,#9aa5ff);--on:light-dark(#ffffff,#0c1033);--ok:light-dark(#16803a,#4cc46a);--okbg:light-dark(#ebf7ef,#12261a);--okon:light-dark(#ffffff,#08160c);--bad:light-dark(#b42318,#ff8a80);--badon:light-dark(#ffffff,#2a0b08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -23,7 +23,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",sy
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-section[hidden],#lb[hidden],.state[hidden]{display:none}
+section[hidden],#lb[hidden],#qd[hidden],.state[hidden]{display:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 max(16px,4vw)}
 .top{display:flex;justify-content:flex-end;padding-top:14px}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
@@ -67,15 +67,18 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margi
 .consent{display:flex;gap:12px;align-items:flex-start;margin:24px 0 18px;cursor:pointer;max-width:46em}
 .consent input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc);flex:none}
 .small{font-size:14px;color:var(--mute);margin:0 0 18px}
-.primary,.ghost{min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+.primary,.ghost,.danger{min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;cursor:pointer;white-space:nowrap}
 .primary{background:var(--acc);color:var(--on);border:0}
 .primary:disabled{opacity:.35;cursor:not-allowed}
 .ghost{background:var(--bg);border:1px solid var(--line)}
+.danger{background:var(--bad);color:var(--badon);border:0}
 .rate{padding-block:12px 56px}
 .bar{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--mute);margin-bottom:18px;white-space:nowrap}
 .bar b{color:var(--ink)}
 .track{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
 .track i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.quit{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font-size:14px;font-weight:600;cursor:pointer}
+.quit:hover{color:var(--bad);border-color:var(--bad)}
 .target{margin:0 0 14px;text-align:center}
 .target small{display:block;font-size:14px;color:var(--mute)}
 .target strong{display:block;font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.01em}
@@ -110,6 +113,10 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margi
 #lb{position:fixed;inset:0;background:rgba(10,10,12,.92);display:grid;place-items:center;align-content:center;padding:24px;z-index:10;cursor:zoom-out}
 #lb img{width:min(92vw,78vh,760px);height:auto}
 #lb p{color:#cfd2d8;font-size:14px;margin:12px 0 0;text-align:center}
+#qd{position:fixed;inset:0;background:rgba(10,10,12,.55);display:grid;place-items:center;padding:24px;z-index:11}
+#qd .mbox{width:min(100%,500px);background:var(--bg);color:var(--ink);border-radius:16px;padding:24px 26px 8px;box-shadow:0 18px 60px rgba(0,0,0,.35)}
+#qd h2{margin:0 0 10px;font-size:22px;line-height:1.3}
+#qd p{margin:0 0 10px}
 @media(max-width:900px){.vb{grid-template-columns:1fr}}
 @media(max-width:760px){.how{grid-template-columns:1fr}.emos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.srcrow{width:62%}}
@@ -181,6 +188,19 @@ h1{font-size:clamp(32px,4.4vw,46px);line-height:1.15;letter-spacing:-.02em;margi
   </div>
 </section>
 
+<section id="left" class="wrap done-sec" hidden>
+  <h1 data-t="leftH"></h1>
+  <p class="lede" data-t="leftP"></p>
+  <p data-t="leftN"></p>
+  <p class="small"><button class="linkbtn" type="button" data-new data-t="leftAgain"></button></p>
+</section>
+
+<div id="qd" hidden role="dialog" aria-modal="true" aria-labelledby="qd-h"><div class="mbox">
+  <h2 id="qd-h" data-t="quitH"></h2>
+  <p data-t="quitP"></p>
+  <p class="small" data-t="quitP2"></p>
+  <div class="row"><button class="danger" id="quit-yes" type="button" data-t="quitYes"></button><button class="ghost" id="quit-no" type="button" data-t="quitNo"></button></div>
+</div></div>
 <div id="lb" hidden><div><img alt=""><p data-t="close"></p></div></div>
 
 <script type="application/json" id="data">{"items":[{"qid":"q01","emotion":"amusement","src":"img/q01_s.jpg","x":"img/q01_x.jpg","y":"img/q01_y.jpg"},{"qid":"q02","emotion":"amusement","src":"img/q02_s.jpg","x":"img/q02_x.jpg","y":"img/q02_y.jpg"},{"qid":"q03","emotion":"amusement","src":"img/q03_s.jpg","x":"img/q03_x.jpg","y":"img/q03_y.jpg"},{"qid":"q04","emotion":"amusement","src":"img/q04_s.jpg","x":"img/q04_x.jpg","y":"img/q04_y.jpg"},{"qid":"q05","emotion":"amusement","src":"img/q05_s.jpg","x":"img/q05_x.jpg","y":"img/q05_y.jpg"},{"qid":"q06","emotion":"amusement","src":"img/q06_s.jpg","x":"img/q06_x.jpg","y":"img/q06_y.jpg"},{"qid":"q07","emotion":"awe","src":"img/q07_s.jpg","x":"img/q07_x.jpg","y":"img/q07_y.jpg"},{"qid":"q08","emotion":"awe","src":"img/q08_s.jpg","x":"img/q08_x.jpg","y":"img/q08_y.jpg"},{"qid":"q09","emotion":"awe","src":"img/q09_s.jpg","x":"img/q09_x.jpg","y":"img/q09_y.jpg"},{"qid":"q10","emotion":"awe","src":"img/q10_s.jpg","x":"img/q10_x.jpg","y":"img/q10_y.jpg"},{"qid":"q11","emotion":"awe","src":"img/q11_s.jpg","x":"img/q11_x.jpg","y":"img/q11_y.jpg"},{"qid":"q12","emotion":"awe","src":"img/q12_s.jpg","x":"img/q12_x.jpg","y":"img/q12_y.jpg"},{"qid":"q13","emotion":"contentment","src":"img/q13_s.jpg","x":"img/q13_x.jpg","y":"img/q13_y.jpg"},{"qid":"q14","emotion":"contentment","src":"img/q14_s.jpg","x":"img/q14_x.jpg","y":"img/q14_y.jpg"},{"qid":"q15","emotion":"contentment","src":"img/q15_s.jpg","x":"img/q15_x.jpg","y":"img/q15_y.jpg"},{"qid":"q16","emotion":"contentment","src":"img/q16_s.jpg","x":"img/q16_x.jpg","y":"img/q16_y.jpg"},{"qid":"q17","emotion":"contentment","src":"img/q17_s.jpg","x":"img/q17_x.jpg","y":"img/q17_y.jpg"},{"qid":"q18","emotion":"contentment","src":"img/q18_s.jpg","x":"img/q18_x.jpg","y":"img/q18_y.jpg"},{"qid":"q19","emotion":"excitement","src":"img/q19_s.jpg","x":"img/q19_x.jpg","y":"img/q19_y.jpg"},{"qid":"q20","emotion":"excitement","src":"img/q20_s.jpg","x":"img/q20_x.jpg","y":"img/q20_y.jpg"},{"qid":"q21","emotion":"excitement","src":"img/q21_s.jpg","x":"img/q21_x.jpg","y":"img/q21_y.jpg"},{"qid":"q22","emotion":"excitement","src":"img/q22_s.jpg","x":"img/q22_x.jpg","y":"img/q22_y.jpg"},{"qid":"q23","emotion":"excitement","src":"img/q23_s.jpg","x":"img/q23_x.jpg","y":"img/q23_y.jpg"},{"qid":"q24","emotion":"excitement","src":"img/q24_s.jpg","x":"img/q24_x.jpg","y":"img/q24_y.jpg"},{"qid":"q25","emotion":"anger","src":"img/q25_s.jpg","x":"img/q25_x.jpg","y":"img/q25_y.jpg"},{"qid":"q26","emotion":"anger","src":"img/q26_s.jpg","x":"img/q26_x.jpg","y":"img/q26_y.jpg"},{"qid":"q27","emotion":"anger","src":"img/q27_s.jpg","x":"img/q27_x.jpg","y":"img/q27_y.jpg"},{"qid":"q28","emotion":"anger","src":"img/q28_s.jpg","x":"img/q28_x.jpg","y":"img/q28_y.jpg"},{"qid":"q29","emotion":"anger","src":"img/q29_s.jpg","x":"img/q29_x.jpg","y":"img/q29_y.jpg"},{"qid":"q30","emotion":"anger","src":"img/q30_s.jpg","x":"img/q30_x.jpg","y":"img/q30_y.jpg"},{"qid":"q31","emotion":"disgust","src":"img/q31_s.jpg","x":"img/q31_x.jpg","y":"img/q31_y.jpg"},{"qid":"q32","emotion":"disgust","src":"img/q32_s.jpg","x":"img/q32_x.jpg","y":"img/q32_y.jpg"},{"qid":"q33","emotion":"disgust","src":"img/q33_s.jpg","x":"img/q33_x.jpg","y":"img/q33_y.jpg"},{"qid":"q34","emotion":"disgust","src":"img/q34_s.jpg","x":"img/q34_x.jpg","y":"img/q34_y.jpg"},{"qid":"q35","emotion":"disgust","src":"img/q35_s.jpg","x":"img/q35_x.jpg","y":"img/q35_y.jpg"},{"qid":"q36","emotion":"disgust","src":"img/q36_s.jpg","x":"img/q36_x.jpg","y":"img/q36_y.jpg"},{"qid":"q37","emotion":"fear","src":"img/q37_s.jpg","x":"img/q37_x.jpg","y":"img/q37_y.jpg"},{"qid":"q38","emotion":"fear","src":"img/q38_s.jpg","x":"img/q38_x.jpg","y":"img/q38_y.jpg"},{"qid":"q39","emotion":"fear","src":"img/q39_s.jpg","x":"img/q39_x.jpg","y":"img/q39_y.jpg"},{"qid":"q40","emotion":"fear","src":"img/q40_s.jpg","x":"img/q40_x.jpg","y":"img/q40_y.jpg"},{"qid":"q41","emotion":"fear","src":"img/q41_s.jpg","x":"img/q41_x.jpg","y":"img/q41_y.jpg"},{"qid":"q42","emotion":"fear","src":"img/q42_s.jpg","x":"img/q42_x.jpg","y":"img/q42_y.jpg"},{"qid":"q43","emotion":"sadness","src":"img/q43_s.jpg","x":"img/q43_x.jpg","y":"img/q43_y.jpg"},{"qid":"q44","emotion":"sadness","src":"img/q44_s.jpg","x":"img/q44_x.jpg","y":"img/q44_y.jpg"},{"qid":"q45","emotion":"sadness","src":"img/q45_s.jpg","x":"img/q45_x.jpg","y":"img/q45_y.jpg"},{"qid":"q46","emotion":"sadness","src":"img/q46_s.jpg","x":"img/q46_x.jpg","y":"img/q46_y.jpg"},{"qid":"q47","emotion":"sadness","src":"img/q47_s.jpg","x":"img/q47_x.jpg","y":"img/q47_y.jpg"},{"qid":"q48","emotion":"sadness","src":"img/q48_s.jpg","x":"img/q48_x.jpg","y":"img/q48_y.jpg"}],"example":{"emotion":"contentment","src":"img/ex_s.jpg","a":"img/ex_a.jpg","b":"img/ex_b.jpg"},"version":"1fc5c08ad1"}</script>
@@ -212,7 +232,7 @@ const T = {
     n3:'Click an image to view it at a larger size.',
     n4:'Please use a computer (desktop or laptop); a phone screen is too small to compare the images.',
     n6:'Your progress is saved in this browser. If you close the page, reopen the same link on the same device to continue.',
-    n5:'Participation is voluntary. You may withdraw at any time, and incomplete responses will be discarded.',
+    n5:'Participation is voluntary. If you feel unwell or no longer wish to continue, press “Withdraw” at the top of the trial page at any time. Once you confirm, your responses in this browser are deleted immediately; they are not submitted or analysed.',
     n7:'If you have any questions or feel uncomfortable at any point, please contact the researcher: michael861227.cs11@nycu.edu.tw',
     nameL:'Name',
     nameH:'Your name is used only to record your participation and is not included in the analysis. Your responses are stored under a participant ID rather than your name, and all results are analysed and reported anonymously in aggregate.',
@@ -223,6 +243,12 @@ const T = {
     doneH:'Thank you for your participation', doneP:'Your responses have been submitted. You may now close this page.',
     again:'Someone else using this device? Start a new questionnaire',
     failH:'Your responses could not be submitted', failP:'Your answers are still saved in this browser. Please check your internet connection and try again.',
+    quit:'Withdraw', quitH:'Withdraw from the study?',
+    quitP:'If you withdraw, your responses in this browser will be deleted immediately. They will not be sent to the research team or included in the analysis.',
+    quitP2:'If you only need a break, you do not need to withdraw: close the page and reopen the same link on the same device to continue later.',
+    quitYes:'Yes, withdraw', quitNo:'Back to the study',
+    leftH:'You have withdrawn from the study', leftP:'Your responses have been deleted from this browser and were not sent to the research team. Thank you for your time.',
+    leftN:'If you feel unwell, please stop and rest. If you have any questions or need assistance, please contact the researcher: michael861227.cs11@nycu.edu.tw', leftAgain:'Start a new questionnaire',
     retry:'Try again', dl:'Download answers', failN:'If it still fails, download the answer file and email it to the researcher: michael861227.cs11@nycu.edu.tw',
     q:[{t:'Emotion Accuracy', x:'Compared to the source image, which edited image more accurately conveys the intended emotional transformation?'},
        {t:'Semantic Plausibility', x:'Which edited image presents a more natural and semantically reasonable transformation in line with the target emotion?'},
@@ -249,7 +275,7 @@ const T = {
     n3:'點選影像可放大檢視。',
     n4:'請使用電腦（桌機或筆電）作答；手機螢幕太小，不易比較影像細節。',
     n6:'作答進度會自動儲存在此瀏覽器；若中途關閉頁面，以同一台裝置重新開啟同一個連結即可接續作答。',
-    n5:'本研究採自願參與，您可隨時退出，未完成的作答將不予採用。',
+    n5:'本研究採自願參與。若作答過程中感到不適或不想繼續，可隨時按作答頁上方的「退出測驗」；確認後，您在此瀏覽器中的作答會立即刪除，不會送出，也不會納入分析。',
     n7:'如有任何疑問，或作答過程中感到不適，請聯繫研究人員：michael861227.cs11@nycu.edu.tw',
     nameL:'姓名',
     nameH:'姓名僅用於記錄您已參與，不會納入後續分析。您的作答會以受試者編號（而非姓名）儲存，所有結果皆以匿名、整體統計的方式分析與呈現。',
@@ -260,6 +286,12 @@ const T = {
     doneH:'感謝您的參與', doneP:'您的作答已成功送出，您現在可以關閉此頁面。',
     again:'其他人要用這台裝置作答？開始一份新的問卷',
     failH:'作答未能送出', failP:'您的作答仍保存在此瀏覽器中。請確認網路連線後再試一次。',
+    quit:'退出測驗', quitH:'確定要退出測驗嗎？',
+    quitP:'退出後，您在此瀏覽器中的作答會立即刪除，不會傳送給研究團隊，也不會納入分析。',
+    quitP2:'若只是想暫停休息，不需要退出：直接關閉頁面，之後以同一台裝置開啟同一個連結即可接續作答。',
+    quitYes:'確定退出', quitNo:'返回作答',
+    leftH:'您已退出本研究', leftP:'您的作答已從此瀏覽器刪除，未傳送給研究團隊。感謝您撥冗參與。',
+    leftN:'若您感到身體不適，請停止並好好休息。如有任何疑問或需要協助，請聯繫研究人員：michael861227.cs11@nycu.edu.tw', leftAgain:'開始一份新的問卷',
     retry:'再試一次', dl:'下載作答檔', failN:'若仍無法送出，請下載作答檔，並寄至研究人員信箱：michael861227.cs11@nycu.edu.tw',
     q:[{t:'情緒準確度', x:'與原始影像相比，哪一張編輯結果更準確地傳達預期的情緒轉變？'},
        {t:'畫面合理性', x:'哪一張編輯結果的轉變更自然、畫面內容更合理，且符合目標情緒？'},
@@ -326,7 +358,7 @@ function renderStatic() {
 function renderRate() {
   const L = T[S.lang], qid = S.order[S.idx], a = S.ans[qid] || {}, ok = complete(a), last = S.idx === S.order.length - 1;
   const nav = `<nav class="nav"><button class="primary" type="button" data-go ${ok ? '' : 'disabled'}>${last ? L.finish : L.next}</button></nav>`;
-  $('#rate').innerHTML = `<div class="bar"><span>${L.set(S.idx + 1, S.order.length)}</span><div class="track"><i style="width:${(S.idx + (ok ? 1 : 0)) / S.order.length * 100}%"></i></div></div>${view(liveItem(qid), a, 'live', nav)}`;
+  $('#rate').innerHTML = `<div class="bar"><span>${L.set(S.idx + 1, S.order.length)}</span><div class="track"><i style="width:${(S.idx + (ok ? 1 : 0)) / S.order.length * 100}%"></i></div><button class="quit" type="button" data-quit>${L.quit}</button></div>${view(liveItem(qid), a, 'live', nav)}`;
 }
 function payload() {
   return {sid: S.sid, name: S.name.trim(), lang: S.lang, total_ms: (S.finished || Date.now()) - S.started,
@@ -367,7 +399,7 @@ function playDemo() {
 }
 function render() {
   renderStatic();
-  for (const id of ['intro', 'rate', 'done']) $('#' + id).hidden = S.screen !== id;
+  for (const id of ['intro', 'rate', 'done', 'left']) $('#' + id).hidden = S.screen !== id;
   if (S.screen === 'intro') { playDemo(); $('#name').value = S.name; $('#consent').checked = S.consent; $('#start').disabled = !canStart(); } else demoTok++;
   if (S.screen === 'rate') renderRate();
   if (S.screen === 'done') renderDone();
@@ -411,12 +443,24 @@ function go() {
   if (S.idx === S.order.length - 1) { S.finished = Date.now(); S.screen = 'done'; window.scrollTo(0, 0); submit(); return; }
   S.idx++; S.enter = Date.now(); save(); renderRate(); window.scrollTo(0, 0); preload();
 }
+// Withdraw: after a confirmation, this browser's answers are deleted and nothing is sent
+let quitOpen = false;
+function openQuit() { quitOpen = true; $('#qd').hidden = false; $('#quit-no').focus(); }
+function closeQuit() { quitOpen = false; $('#qd').hidden = true; if (S.screen === 'rate') $('#rate').querySelector('[data-quit]')?.focus(); }
+function withdraw() {
+  if (S.screen !== 'rate') return;
+  try { localStorage.removeItem(STORE); } catch (e) {}
+  S = fresh(S.lang); S.screen = 'left'; save();
+  quitOpen = false; $('#qd').hidden = true; render(); window.scrollTo(0, 0);
+}
 function openLb(src) { const lb = $('#lb'); lb.querySelector('img').src = src; lb.hidden = false; }
 function closeLb() { $('#lb').hidden = true; }
 
 document.addEventListener('click', e => {
   const t = e.target;
   if (t.closest('#lb')) { closeLb(); return; }
+  if (quitOpen) { if (t.closest('#quit-yes')) withdraw(); else if (t.closest('#quit-no') || !t.closest('.mbox')) closeQuit(); return; }
+  if (t.closest('[data-quit]')) { openQuit(); return; }
   const lg = t.closest('[data-lang]');
   if (lg) { S.lang = lg.dataset.lang; try { localStorage.setItem('us-lang', S.lang); } catch (err) {} save(); render(); return; }
   const z = t.closest('[data-zoom]'); if (z) { openLb(z.dataset.zoom); return; }
@@ -425,12 +469,13 @@ document.addEventListener('click', e => {
   if (t.closest('#start') && canStart()) { S.screen = 'rate'; S.idx = 0; S.started = S.enter = Date.now(); save(); render(); window.scrollTo(0, 0); preload(); return; }
   if (t.closest('#retry')) { submit(); return; }
   if (t.closest('#dl')) { download(); return; }
-  if (t.closest('#new')) { S = fresh(S.lang); save(); render(); window.scrollTo(0, 0); }
+  if (t.closest('#new') || t.closest('[data-new]')) { S = fresh(S.lang); save(); render(); window.scrollTo(0, 0); }
 });
 document.addEventListener('change', e => { if (e.target.id === 'consent') { S.consent = e.target.checked; $('#start').disabled = !canStart(); save(); } });
 document.addEventListener('input', e => { if (e.target.id === 'name') { S.name = e.target.value.slice(0, 60); $('#start').disabled = !canStart(); save(); } });
 document.addEventListener('keydown', e => {
   if (!$('#lb').hidden) { if (e.key === 'Escape') closeLb(); return; }
+  if (quitOpen) { if (e.key === 'Escape') closeQuit(); return; }
   if (S.screen !== 'rate' || e.metaKey || e.ctrlKey || e.altKey) return;
   const a = S.ans[S.order[S.idx]] || {}, k = e.key.toLowerCase();
   if (k === 'a' || k === 'b') { const q = KEYS.find(x => !a[x]); if (q) setAnswer('live', q, k.toUpperCase()); e.preventDefault(); }
