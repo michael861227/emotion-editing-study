@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -82,6 +82,7 @@ fieldset.field{border:0;padding:0;max-width:36em}
 .primary{background:var(--acc);color:var(--on);border:0}
 .primary:disabled{opacity:.35;cursor:not-allowed}
 .ghost{background:var(--bg);border:1px solid var(--line)}
+a.ghost{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
 .danger{background:var(--bad);color:var(--badon);border:0}
 .rate{padding-block:12px 56px}
 .bar{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--mute);margin-bottom:18px;white-space:nowrap}
@@ -137,8 +138,8 @@ fieldset.field{border:0;padding:0;max-width:36em}
 <body>
 <header class="wrap top">
   <div class="lang" role="group" aria-label="Language / 語言">
-    <button type="button" data-lang="en" aria-pressed="true">English</button>
-    <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hant">中文</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="zh" aria-pressed="true" lang="zh-Hant">中文</button>
   </div>
 </header>
 
@@ -146,6 +147,12 @@ fieldset.field{border:0;padding:0;max-width:36em}
   <h1 data-t="h1"></h1>
   <p class="lede" data-t="lede"></p>
   <ul class="facts"><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li></ul>
+
+  <div class="sec">
+    <h2 data-t="cfH"></h2>
+    <p data-t="cfP"></p>
+    <a class="ghost" id="cf-link" href="consent.pdf?v=f5e36bc8" target="_blank" rel="noopener" data-t="cfLink"></a>
+  </div>
 
   <div class="sec">
     <h2 data-t="howH"></h2>
@@ -254,7 +261,10 @@ const T = {
     ageL:'Age', ageH:'In whole years; you must be 18 or older.',
     genderL:'Gender', g_male:'Male', g_female:'Female', g_other:'Other', g_otherPh:'Please specify',
     demoH:'Age and gender are used only to describe the participants as a group (for example, the average age and the number of participants of each gender); no individual’s information is reported.',
-    consent:'I have read the information above and consent to participate in this study.', start:'Start',
+    cfH:'Participant consent form',
+    cfP:'Before you begin, please read the participant consent form. It explains the purpose and procedure of the study, possible discomfort, how your data are handled, compensation, and your right to withdraw at any time; you may download it for your records. The consent form is available in Traditional Chinese only, so participants must be able to read Chinese.',
+    cfLink:'Open the consent form (PDF)',
+    consent:'I am 18 years of age or older, I have read and understood the participant consent form, and I agree to participate in this study.', start:'Start',
     set:(i, n) => `Trial <b>${i}</b> of ${n}`, target:'Target emotion', source:'Source image', tip:'Click an image to enlarge it.',
     answered:'Answered', next:'Next trial →', finish:'Finish', enlarge:'Enlarge', close:'Click anywhere or press Esc to close',
     sendH:'Submitting your responses…', sendP:'Please keep this page open; this takes a few seconds.',
@@ -301,7 +311,10 @@ const T = {
     ageL:'年齡', ageH:'請以整數填寫（須年滿 18 歲）。',
     genderL:'性別', g_male:'男', g_female:'女', g_other:'其他', g_otherPh:'請填寫',
     demoH:'年齡與性別僅用於以整體統計描述參與者的組成（例如平均年齡、各性別人數），不會呈現任何個人的資料。',
-    consent:'我已閱讀上述說明，並同意參與本研究。', start:'開始',
+    cfH:'受試者同意書',
+    cfP:'開始之前，請先閱讀受試者同意書。同意書說明本研究的目的與流程、可能的不適、資料的處理方式、酬勞，以及您可隨時退出的權利；您也可以下載留存。',
+    cfLink:'開啟受試者同意書（PDF）',
+    consent:'本人已年滿 18 歲，已閱讀並瞭解受試者同意書之內容，同意參與本研究。', start:'開始',
     set:(i, n) => `第 <b>${i}</b> / ${n} 組`, target:'目標情緒', source:'原始影像', tip:'點選影像可放大檢視。',
     answered:'已作答', next:'下一組 →', finish:'完成', enlarge:'放大', close:'點擊任意處或按 Esc 關閉',
     sendH:'正在送出作答…', sendP:'請勿關閉此頁面，約需數秒。',
@@ -329,7 +342,7 @@ const T = {
 const mul = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const shuffle = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const complete = a => KEYS.every(k => a && a[k]);
-const savedLang = () => { try { return localStorage.getItem('us-lang') === 'zh' ? 'zh' : 'en'; } catch (e) { return 'en'; } };
+const savedLang = () => { try { return localStorage.getItem('us-lang') === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; } };   // the consent form is Chinese only
 const newId = () => { try { return Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join(''); }
   catch (e) { return Math.random().toString(16).slice(2, 10) + Date.now().toString(16); } };
 
