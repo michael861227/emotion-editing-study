@@ -205,6 +205,7 @@ fieldset.field{border:0;padding:0;max-width:36em}
 <section id="left" class="wrap done-sec" hidden>
   <h1 data-t="leftH"></h1>
   <p class="lede" data-t="leftP"></p>
+  <p id="left-n"></p>
   <p data-t="leftN"></p>
   <p class="small"><button class="linkbtn" type="button" data-new data-t="leftAgain"></button></p>
 </section>
@@ -246,7 +247,7 @@ const T = {
     n3:'Click an image to view it at a larger size.',
     n4:'Please use a computer (desktop or laptop); a phone screen is too small to compare the images.',
     n6:'Your progress is saved in this browser. If you close the page, reopen the same link on the same device to continue.',
-    n5:'Participation is voluntary. If you feel unwell or no longer wish to continue, press “Withdraw” at the top of the trial page at any time. Once you confirm, your responses in this browser are deleted immediately; they are not submitted or analysed.',
+    n5:'Participation is voluntary. If you feel unwell or no longer wish to continue, press “Withdraw” at the top of the trial page at any time. Once you confirm, your responses in this browser are deleted immediately and are not submitted or analysed; only your name and the number of trials you completed are sent, so that compensation can be paid in proportion.',
     n7:'If you have any questions or feel uncomfortable at any point, please contact the researcher: michael861227.cs11@nycu.edu.tw',
     nameL:'Name',
     nameH:'Your name is used only to record your participation and is not included in the analysis. Your responses are stored under a participant ID rather than your name, and all results are analysed and reported anonymously in aggregate.',
@@ -261,10 +262,11 @@ const T = {
     again:'Someone else using this device? Start a new questionnaire',
     failH:'Your responses could not be submitted', failP:'Your answers are still saved in this browser. Please check your internet connection and try again.',
     quit:'Withdraw', quitH:'Withdraw from the study?',
-    quitP:'If you withdraw, your responses in this browser will be deleted immediately. They will not be sent to the research team or included in the analysis.',
+    quitP:'If you withdraw, your responses in this browser will be deleted immediately. They will not be sent to the research team or included in the analysis. Only your name and the number of trials you completed will be sent, so that compensation can be paid in proportion.',
     quitP2:'If you only need a break, you do not need to withdraw: close the page and reopen the same link on the same device to continue later.',
     quitYes:'Yes, withdraw', quitNo:'Back to the study',
-    leftH:'You have withdrawn from the study', leftP:'Your responses have been deleted from this browser and were not sent to the research team. Thank you for your time.',
+    leftH:'You have withdrawn from the study', leftP:'Your responses have been deleted from this browser and were not sent to the research team. Only your name and the number of trials you completed were sent, for proportional compensation. Thank you for your time.',
+    leftCount:(i, n) => `You completed <b>${i}</b> of ${n} trials. Compensation will be paid in proportion to this number.`,
     leftN:'If you feel unwell, please stop and rest. If you have any questions or need assistance, please contact the researcher: michael861227.cs11@nycu.edu.tw', leftAgain:'Start a new questionnaire',
     retry:'Try again', dl:'Download answers', failN:'If it still fails, download the answer file and email it to the researcher: michael861227.cs11@nycu.edu.tw',
     q:[{t:'Emotion Accuracy', x:'Compared to the source image, which edited image more accurately conveys the intended emotional transformation?'},
@@ -292,7 +294,7 @@ const T = {
     n3:'點選影像可放大檢視。',
     n4:'請使用電腦（桌機或筆電）作答；手機螢幕太小，不易比較影像細節。',
     n6:'作答進度會自動儲存在此瀏覽器；若中途關閉頁面，以同一台裝置重新開啟同一個連結即可接續作答。',
-    n5:'本研究採自願參與。若作答過程中感到不適或不想繼續，可隨時按作答頁上方的「退出測驗」；確認後，您在此瀏覽器中的作答會立即刪除，不會送出，也不會納入分析。',
+    n5:'本研究採自願參與。若作答過程中感到不適或不想繼續，可隨時按作答頁上方的「退出測驗」；確認後，您在此瀏覽器中的作答會立即刪除，不會送出，也不會納入分析；系統只會送出您的姓名與已完成的組數，用於按比例發放酬勞。',
     n7:'如有任何疑問，或作答過程中感到不適，請聯繫研究人員：michael861227.cs11@nycu.edu.tw',
     nameL:'姓名',
     nameH:'姓名僅用於記錄您已參與，不會納入後續分析。您的作答會以受試者編號（而非姓名）儲存，所有結果皆以匿名、整體統計的方式分析與呈現。',
@@ -307,10 +309,11 @@ const T = {
     again:'其他人要用這台裝置作答？開始一份新的問卷',
     failH:'作答未能送出', failP:'您的作答仍保存在此瀏覽器中。請確認網路連線後再試一次。',
     quit:'退出測驗', quitH:'確定要退出測驗嗎？',
-    quitP:'退出後，您在此瀏覽器中的作答會立即刪除，不會傳送給研究團隊，也不會納入分析。',
+    quitP:'退出後，您在此瀏覽器中的作答會立即刪除，不會傳送給研究團隊，也不會納入分析。系統只會送出您的姓名與已完成的組數，用於按比例發放酬勞。',
     quitP2:'若只是想暫停休息，不需要退出：直接關閉頁面，之後以同一台裝置開啟同一個連結即可接續作答。',
     quitYes:'確定退出', quitNo:'返回作答',
-    leftH:'您已退出本研究', leftP:'您的作答已從此瀏覽器刪除，未傳送給研究團隊。感謝您撥冗參與。',
+    leftH:'您已退出本研究', leftP:'您的作答已從此瀏覽器刪除，未傳送給研究團隊；系統僅送出您的姓名與已完成的組數，用於按比例發放酬勞。感謝您撥冗參與。',
+    leftCount:(i, n) => `您已完成 <b>${i}</b> / ${n} 組，酬勞將依此組數按比例發放。`,
     leftN:'若您感到身體不適，請停止並好好休息。如有任何疑問或需要協助，請聯繫研究人員：michael861227.cs11@nycu.edu.tw', leftAgain:'開始一份新的問卷',
     retry:'再試一次', dl:'下載作答檔', failN:'若仍無法送出，請下載作答檔，並寄至研究人員信箱：michael861227.cs11@nycu.edu.tw',
     q:[{t:'情緒準確度', x:'與原始影像相比，哪一張編輯結果更準確地傳達預期的情緒轉變？'},
@@ -428,6 +431,7 @@ function render() {
     document.querySelectorAll('input[name=gender]').forEach(r => { r.checked = r.value === S.gender; }); $('#gother').value = S.genderOther; $('#consent').checked = S.consent; $('#start').disabled = !canStart(); } else demoTok++;
   if (S.screen === 'rate') renderRate();
   if (S.screen === 'done') renderDone();
+  if (S.screen === 'left') $('#left-n').innerHTML = T[S.lang].leftCount(S.quitDone || 0, D.items.length);
 }
 function preload() { const q = S.order[S.idx + 1]; if (q) { const it = byId[q]; [it.src, it.x, it.y].forEach(s => { new Image().src = s; }); } }
 
@@ -468,15 +472,29 @@ function go() {
   if (S.idx === S.order.length - 1) { S.finished = Date.now(); S.screen = 'done'; window.scrollTo(0, 0); submit(); return; }
   S.idx++; S.enter = Date.now(); save(); renderRate(); window.scrollTo(0, 0); preload();
 }
-// Withdraw: after a confirmation, this browser's answers are deleted and nothing is sent
+// Withdraw: after a confirmation, this browser's answers are deleted; only the name and the number of completed trials are sent, to pay in proportion
 let quitOpen = false;
 function openQuit() { quitOpen = true; $('#qd').hidden = false; $('#quit-no').focus(); }
 function closeQuit() { quitOpen = false; $('#qd').hidden = true; if (S.screen === 'rate') $('#rate').querySelector('[data-quit]')?.focus(); }
 function withdraw() {
   if (S.screen !== 'rate') return;
+  const rec = {type: 'withdraw', sid: S.sid, name: S.name.trim(), completed: S.order.filter(q => complete(S.ans[q])).length, total: S.order.length,
+    total_ms: S.started ? Date.now() - S.started : 0, lang: S.lang};
   try { localStorage.removeItem(STORE); } catch (e) {}
-  S = fresh(S.lang); S.screen = 'left'; save();
+  S = fresh(S.lang); S.screen = 'left'; S.quitDone = rec.completed; save();
   quitOpen = false; $('#qd').hidden = true; render(); window.scrollTo(0, 0);
+  sendQuit(rec);
+}
+// The withdrawal record carries no answers; it is retried like a submission, and the server ignores a repeat of the same id.
+async function sendQuit(rec) {
+  const body = JSON.stringify(rec);
+  for (let i = 0; i < 3 && /^https:\/\//.test(ENDPOINT); i++) {
+    if (i) await wait(2000 * i);
+    try {
+      const j = await (await fetch(ENDPOINT, {method: 'POST', body, keepalive: true})).json();
+      if (j && (j.ok || j.error)) return;
+    } catch (e) { console.warn('withdrawal record failed:', e); }
+  }
 }
 function openLb(src) { const lb = $('#lb'); lb.querySelector('img').src = src; lb.hidden = false; }
 function closeLb() { $('#lb').hidden = true; }
